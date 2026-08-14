@@ -1,0 +1,656 @@
+/* =========================
+   기본 설정
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  font-family: "Arial", "Noto Sans KR", sans-serif;
+  background: #1f1a17;
+  color: #3b2b22;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: hidden;
+}
+
+
+/* =========================
+   게임 전체 프레임
+========================= */
+
+#game {
+  width: min(100vw, 540px);
+  min-height: 100vh;
+  background: #f7edda;
+  position: relative;
+  overflow: hidden;
+}
+
+/* PC에서 세로형 게임처럼 보이게 */
+@media (min-width: 700px) {
+  body {
+    padding: 24px 0;
+  }
+
+  #game {
+    min-height: calc(100vh - 48px);
+    max-height: 960px;
+    aspect-ratio: 9 / 16;
+    border-radius: 24px;
+    box-shadow:
+      0 0 0 4px #5c3b25,
+      0 16px 50px rgba(0, 0, 0, 0.35);
+  }
+}
+
+
+/* =========================
+   화면 공통
+========================= */
+
+.screen {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+.screen.active {
+  display: block;
+}
+
+.screen-inner {
+  width: 100%;
+  min-height: 100vh;
+  padding: 28px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.scroll-screen {
+  justify-content: flex-start;
+  overflow-y: auto;
+  height: 100vh;
+  max-height: 960px;
+  padding-bottom: 60px;
+}
+
+/* PC 게임 프레임 안에서 스크롤 */
+@media (min-width: 700px) {
+  .scroll-screen {
+    height: calc(100vh - 48px);
+    max-height: 960px;
+  }
+}
+
+.scroll-screen::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-screen::-webkit-scrollbar-thumb {
+  background: #b58b58;
+  border-radius: 10px;
+}
+
+.scroll-screen::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* =========================
+   제목
+========================= */
+
+h1 {
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.2;
+  font-weight: 900;
+  color: #4a2d20;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  line-height: 1.3;
+  font-weight: 900;
+  color: #4a2d20;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.big-text {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+
+/* =========================
+   버튼
+========================= */
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.primary-btn,
+.secondary-btn {
+  width: min(100%, 360px);
+  min-height: 54px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  font-weight: 900;
+  font-size: 1rem;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.primary-btn {
+  background: #5c8f44;
+  color: #fffdf6;
+  border: 3px solid #35572c;
+  box-shadow: 0 5px 0 #35572c;
+}
+
+.secondary-btn {
+  background: #fff7e5;
+  color: #5b3d2b;
+  border: 3px solid #b58b58;
+  box-shadow: 0 5px 0 #8f693f;
+}
+
+.primary-btn:active,
+.secondary-btn:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.skip-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.78);
+  color: #6b5848;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+
+/* =========================
+   캐릭터 임시 영역
+========================= */
+
+.character-area {
+  width: 100%;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.placeholder-character {
+  font-size: 7rem;
+  line-height: 1;
+  animation: idleBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes idleBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+
+/* =========================
+   RPG 대화창
+========================= */
+
+.dialogue-box {
+  width: 100%;
+  max-width: 430px;
+  text-align: left;
+  background: rgba(255, 250, 235, 0.96);
+  border: 4px solid #5d3c27;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow:
+    inset 0 0 0 3px #d9ad6b,
+    0 6px 0 rgba(69, 42, 26, 0.28);
+}
+
+.dialogue-box strong {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #4f7d38;
+  font-size: 1.05rem;
+}
+
+.dialogue-box p {
+  white-space: pre-line;
+}
+
+.dialogue-box button {
+  display: block;
+  margin-left: auto;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #efe1bf;
+  color: #604632;
+  font-weight: 800;
+}
+
+
+/* =========================
+   10개 마을
+========================= */
+
+.category-list {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.category-card {
+  width: 100%;
+  padding: 16px;
+  background: #fffaf0;
+  border: 3px solid #c89d64;
+  border-radius: 16px;
+  text-align: left;
+  box-shadow: 0 4px 0 #a97945;
+}
+
+.category-card strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 1.1rem;
+  color: #4d3826;
+}
+
+.category-card span {
+  color: #76614c;
+}
+
+.info-box {
+  width: 100%;
+  padding: 18px;
+  background: #eaf3d8;
+  border: 3px dashed #709249;
+  border-radius: 16px;
+  line-height: 1.65;
+}
+
+
+/* =========================
+   책 카드
+========================= */
+
+.book-card {
+  width: min(78%, 280px);
+  min-height: 240px;
+  padding: 18px;
+  background: #fff;
+  border: 4px solid #5f412e;
+  border-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 8px 0 rgba(83, 53, 33, 0.2);
+}
+
+.book-cover-placeholder {
+  width: 150px;
+  aspect-ratio: 3 / 4;
+  padding: 18px;
+  border-radius: 8px;
+  background: #8ca7d8;
+  color: white;
+  border: 4px solid #395280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+}
+
+
+/* =========================
+   선택 문제
+========================= */
+
+.choice-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.tutorial-choice,
+#mission2-choices button {
+  width: 100%;
+  min-height: 62px;
+  border-radius: 14px;
+  border: 3px solid #8f744f;
+  background: #fff9e9;
+  color: #4e3827;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #a98b63;
+}
+
+.tutorial-choice:active,
+#mission2-choices button:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+
+/* =========================
+   미션 공통
+========================= */
+
+.mission-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #66503e;
+  color: white;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.final-label {
+  background: #9e3f34;
+}
+
+.progress-wrap {
+  width: 100%;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #e7dbc5;
+  font-weight: 900;
+}
+
+
+/* =========================
+   MISSION 1 책장
+========================= */
+
+.bookshelf-placeholder {
+  width: 100%;
+  max-width: 430px;
+  padding: 22px 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+  background: #7a4d2e;
+  border: 5px solid #4d2e1d;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 -10px 0 rgba(0, 0, 0, 0.15),
+    0 7px 0 rgba(69, 43, 26, 0.2);
+}
+
+.shelf-book {
+  width: 17%;
+  min-height: 175px;
+  padding: 8px 4px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  border-radius: 7px 7px 2px 2px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  border: 3px solid rgba(57, 37, 24, 0.7);
+  background: #6ca769;
+  color: #fffbe9;
+}
+
+.shelf-book:nth-child(2) {
+  background: #4d7fc4;
+}
+
+.shelf-book:nth-child(3) {
+  background: #b44f58;
+}
+
+.shelf-book:nth-child(4) {
+  background: #8a65bb;
+}
+
+.shelf-book:nth-child(5) {
+  background: #9b7448;
+}
+
+.shelf-book:active {
+  transform: translateY(-10px);
+}
+
+
+/* =========================
+   단서
+========================= */
+
+.clue,
+.clue-card {
+  width: 100%;
+  padding: 16px;
+  border: 3px solid #e1b84b;
+  background: #fff4bf;
+  border-radius: 16px;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #b68b2f;
+}
+
+
+/* =========================
+   FINAL MISSION
+========================= */
+
+.final-books {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.number-book {
+  width: 68px;
+  min-height: 160px;
+  border-radius: 10px 10px 3px 3px;
+  background: #4f8e54;
+  border: 4px solid #31583a;
+  color: white;
+  font-size: 1.4rem;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #294a31;
+}
+
+.number-book:nth-child(2) {
+  background: #467fc0;
+  border-color: #2d5582;
+  box-shadow: 0 5px 0 #23456d;
+}
+
+.number-book:nth-child(3) {
+  background: #8056b8;
+  border-color: #593c80;
+  box-shadow: 0 5px 0 #493269;
+}
+
+.number-book:nth-child(4) {
+  background: #bb5044;
+  border-color: #7e342f;
+  box-shadow: 0 5px 0 #672a26;
+}
+
+.number-book.selected {
+  transform: translateY(-12px) scale(1.04);
+  outline: 4px solid #ffd859;
+}
+
+.final-slots {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  padding: 14px;
+  background: #704729;
+  border: 5px solid #472b1a;
+  border-radius: 14px;
+}
+
+.book-slot {
+  aspect-ratio: 0.55 / 1;
+  min-height: 145px;
+  border: 3px dashed #d2ab75;
+  border-radius: 8px;
+  background: rgba(44, 25, 15, 0.35);
+}
+
+
+/* =========================
+   반납대
+========================= */
+
+.return-desk-placeholder {
+  width: min(100%, 390px);
+  min-height: 190px;
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #895834;
+  color: #fff3d7;
+  border: 5px solid #53341f;
+  border-radius: 18px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  box-shadow: 0 7px 0 #422817;
+}
+
+
+/* =========================
+   엔딩
+========================= */
+
+.rule-list {
+  width: 100%;
+  max-width: 430px;
+  padding: 18px;
+  border-radius: 18px;
+  background: #fff9e9;
+  border: 3px solid #d0aa6b;
+  text-align: left;
+}
+
+.rule-list p + p {
+  margin-top: 10px;
+}
+
+.ending-buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+
+/* =========================
+   피드백 문구
+========================= */
+
+#tutorial-feedback,
+#mission1-feedback,
+#mission2-feedback,
+#final-feedback {
+  min-height: 30px;
+  font-weight: 900;
+}
+
+
+/* =========================
+   유틸리티
+========================= */
+
+.hidden {
+  display: none !important;
+}
+
+
+/* =========================
+   작은 화면 대응
+========================= */
+
+@media (max-width: 380px) {
+  .screen-inner {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .placeholder-character {
+    font-size: 5.5rem;
+  }
+
+  .number-book {
+    width: 58px;
+    min-height: 140px;
+  }
+
+  .shelf-book {
+    font-size: 0.68rem;
+  }
+}
+
+
+/* =========================
+   큰 태블릿 대응
+========================= */
+
+@media (min-width: 541px) {
+  .screen {
+    min-height: 100%;
+  }
+
+  .screen-inner {
+    min-height: 100%;
+  }
+}

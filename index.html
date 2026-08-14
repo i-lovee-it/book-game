@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>엉망진창 책장을 구해라!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main id="game">
+
+    <!-- SCREEN 01 : 타이틀 -->
+    <section class="screen active" id="screen-title">
+      <div class="screen-inner">
+        <h1>엉망진창 책장을<br />구해라!</h1>
+        <p>책다람쥐 콩이와 책장 구조대</p>
+
+        <button class="primary-btn" data-next="screen-intro">
+          ▶ GAME START
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 02 : 콩이와 첫 만남 -->
+    <section class="screen" id="screen-intro">
+      <div class="screen-inner">
+
+        <div class="character-area">
+          <div class="placeholder-character">🐿️</div>
+        </div>
+
+        <div class="dialogue-box">
+          <strong>콩이</strong>
+          <p id="intro-dialogue">
+            안녕! 나는 책다람쥐 콩이야!
+            도서관에서 책 읽는 걸 정말 좋아해!
+          </p>
+
+          <button id="intro-next-btn">▼ 다음</button>
+        </div>
+
+        <button class="skip-btn" data-next="screen-village">
+          SKIP »
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 03 : 책들의 10개 마을 -->
+    <section class="screen" id="screen-village">
+      <div class="screen-inner scroll-screen">
+
+        <h2>🗺️ 책들의 10개 마을</h2>
+
+        <p>
+          책들은 내용에 따라
+          10개의 큰 동네로 나뉘어 살아!
+        </p>
+
+        <div class="category-list">
+
+          <div class="category-card">
+            <strong>000 총류</strong>
+            <span>여러 가지 지식</span>
+          </div>
+
+          <div class="category-card">
+            <strong>100 철학</strong>
+            <span>생각과 마음</span>
+          </div>
+
+          <div class="category-card">
+            <strong>200 종교</strong>
+            <span>종교와 믿음</span>
+          </div>
+
+          <div class="category-card">
+            <strong>300 사회과학</strong>
+            <span>우리 사회와 사람들</span>
+          </div>
+
+          <div class="category-card">
+            <strong>400 자연과학</strong>
+            <span>동물 · 식물 · 우주 · 과학</span>
+          </div>
+
+          <div class="category-card">
+            <strong>500 기술과학</strong>
+            <span>기술 · 건강 · 생활</span>
+          </div>
+
+          <div class="category-card">
+            <strong>600 예술</strong>
+            <span>미술 · 음악 · 운동</span>
+          </div>
+
+          <div class="category-card">
+            <strong>700 언어</strong>
+            <span>우리말과 여러 나라 말</span>
+          </div>
+
+          <div class="category-card">
+            <strong>800 문학</strong>
+            <span>동화 · 소설 · 시</span>
+          </div>
+
+          <div class="category-card">
+            <strong>900 역사</strong>
+            <span>역사 · 지리 · 여행</span>
+          </div>
+
+        </div>
+
+        <div class="info-box">
+          이렇게 책을 10개의 큰 주제로 나누는 방법을
+          <strong>한국십진분류법(KDC)</strong>이라고 해!
+        </div>
+
+        <button class="primary-btn" data-next="screen-tutorial">
+          알겠어! 다음으로 ▶
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 04 : 튜토리얼 -->
+    <section class="screen" id="screen-tutorial">
+      <div class="screen-inner">
+
+        <h2>🦖 길 잃은 책 발견!</h2>
+
+        <div class="book-card">
+          <div class="book-cover-placeholder">
+            공룡의 비밀
+          </div>
+        </div>
+
+        <p>
+          이 책은 어느 동네로 가야 할까?
+        </p>
+
+        <div class="choice-grid">
+          <button class="tutorial-choice" data-answer="wrong">
+            300 사회과학
+          </button>
+
+          <button class="tutorial-choice correct" data-answer="correct">
+            400 자연과학
+          </button>
+
+          <button class="tutorial-choice" data-answer="wrong">
+            800 문학
+          </button>
+        </div>
+
+        <p id="tutorial-feedback"></p>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 05 : 사건 발생 -->
+    <section class="screen" id="screen-incident">
+      <div class="screen-inner">
+
+        <h2>🚨 긴급 상황!</h2>
+
+        <p class="big-text">
+          도서관 책장이<br />
+          엉망진창이 되었습니다!
+        </p>
+
+        <div class="placeholder-character">😱🐿️</div>
+
+        <p>
+          누군가 책장을 엉망으로 만든 것 같아!
+        </p>
+
+        <button class="primary-btn" data-next="screen-mission1">
+          ▶ MISSION START
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 06 : MISSION 1 -->
+    <section class="screen" id="screen-mission1">
+      <div class="screen-inner">
+
+        <div class="mission-label">MISSION 1</div>
+
+        <h2>👀 잘못 꽂힌 책을 찾아라!</h2>
+
+        <p>
+          800 문학 책장에 어울리지 않는 책을 찾아보자.
+        </p>
+
+        <div class="bookshelf-placeholder">
+
+          <button class="shelf-book literature-book">
+            달빛 숲 이야기
+          </button>
+
+          <button class="shelf-book literature-book">
+            작은 마녀
+          </button>
+
+          <button class="shelf-book wrong-book">
+            공룡의 비밀
+          </button>
+
+          <button class="shelf-book literature-book">
+            별빛 여행자
+          </button>
+
+          <button class="shelf-book literature-book">
+            구름 우체국
+          </button>
+
+        </div>
+
+        <p id="mission1-feedback"></p>
+
+        <div id="clue1" class="clue hidden">
+          👣 단서 1 획득 : 작은 흔적
+        </div>
+
+        <button
+          id="mission1-next"
+          class="primary-btn hidden"
+          data-next="screen-mission2"
+        >
+          다음 미션 ▶
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 07 : MISSION 2 -->
+    <section class="screen" id="screen-mission2">
+      <div class="screen-inner">
+
+        <div class="mission-label">MISSION 2</div>
+
+        <h2>🏠 책들의 집을 찾아줘!</h2>
+
+        <div class="progress-wrap">
+          <span id="mission2-progress">1 / 5</span>
+        </div>
+
+        <div id="mission2-book" class="book-card">
+          책 불러오는 중...
+        </div>
+
+        <div id="mission2-choices" class="choice-grid">
+        </div>
+
+        <p id="mission2-feedback"></p>
+
+        <div id="clue2" class="clue hidden">
+          📝 단서 2 획득 : 수상한 쪽지
+        </div>
+
+        <button
+          id="mission2-next"
+          class="primary-btn hidden"
+          data-next="screen-final"
+        >
+          FINAL MISSION ▶
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 08 : FINAL MISSION -->
+    <section class="screen" id="screen-final">
+      <div class="screen-inner">
+
+        <div class="mission-label final-label">
+          FINAL MISSION
+        </div>
+
+        <h2>📚 마지막 책장을 정리하라!</h2>
+
+        <p>
+          숫자가 작은 책부터 차례대로 정리해 보자.
+        </p>
+
+        <div class="final-books" id="final-books">
+          <button class="number-book" data-number="480">480</button>
+          <button class="number-book" data-number="420">420</button>
+          <button class="number-book" data-number="470">470</button>
+          <button class="number-book" data-number="410">410</button>
+        </div>
+
+        <div class="final-slots" id="final-slots">
+          <div class="book-slot"></div>
+          <div class="book-slot"></div>
+          <div class="book-slot"></div>
+          <div class="book-slot"></div>
+        </div>
+
+        <button id="final-check-btn" class="primary-btn">
+          정답 확인
+        </button>
+
+        <p id="final-feedback"></p>
+
+        <button
+          id="final-next"
+          class="primary-btn hidden"
+          data-next="screen-clues"
+        >
+          책장 뒤를 살펴보기 ▶
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 09 : 단서 확인 -->
+    <section class="screen" id="screen-clues">
+      <div class="screen-inner">
+
+        <h2>🔍 우리가 찾은 단서</h2>
+
+        <div class="clue-card">
+          👣 아주 작은 흔적
+        </div>
+
+        <div class="clue-card">
+          📝 책은 재미있었지만
+          자리를 몰랐다는 쪽지
+        </div>
+
+        <p>
+          책을 좋아하지만,
+          책의 자리를 잘 모르는 누군가...
+        </p>
+
+        <button class="primary-btn" data-next="screen-worm">
+          책장 뒤 확인하기 ▶
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 10 : 책벌레 등장 -->
+    <section class="screen" id="screen-worm">
+      <div class="screen-inner">
+
+        <h2>🐛 범인의 정체!</h2>
+
+        <div class="placeholder-character">
+          🐛
+        </div>
+
+        <div class="dialogue-box">
+          <strong>아기 책벌레</strong>
+
+          <p>
+            미안해...
+            도서관에 처음 와서
+            재미있는 책을 이것저것 읽었는데,
+            어디에 돌려놓아야 하는지 몰랐어.
+          </p>
+        </div>
+
+        <button class="primary-btn" data-next="screen-tip">
+          괜찮아! 방법을 알려줄게 ▶
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 11 : 반납대 TIP -->
+    <section class="screen" id="screen-tip">
+      <div class="screen-inner">
+
+        <h2>💡 콩이의 도서관 TIP</h2>
+
+        <div class="return-desk-placeholder">
+          📚 반납대
+        </div>
+
+        <p class="big-text">
+          책이 있던 자리를 모르겠다면
+          <strong>반납대에 놓아 주세요!</strong>
+        </p>
+
+        <p>
+          그러면 도서관 선생님이
+          책의 주소를 보고 제자리로 돌려줄 거야.
+        </p>
+
+        <button class="primary-btn" data-next="screen-ending">
+          알겠어! ▶
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 12 : 엔딩 -->
+    <section class="screen" id="screen-ending">
+      <div class="screen-inner">
+
+        <h2>🎊 MISSION CLEAR 🎊</h2>
+
+        <h1>
+          📚 책장 구조대<br />
+          임무 완료!
+        </h1>
+
+        <p>
+          모든 책이 자기 집으로 돌아갔어요!
+        </p>
+
+        <div class="rule-list">
+          <p>✓ 책에는 주소가 있어요!</p>
+          <p>✓ 책은 주제에 따라 10개의 동네로 나뉘어요!</p>
+          <p>✓ 같은 동네에서는 숫자 순서대로 정리해요!</p>
+          <p>✓ 자리를 모르면 반납대에 놓아요!</p>
+        </div>
+
+        <div class="ending-buttons">
+          <button id="restart-btn" class="primary-btn">
+            🔄 다시 도전하기
+          </button>
+
+          <button class="secondary-btn" data-next="screen-village">
+            🗺️ 책들의 마을 다시 보기
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
