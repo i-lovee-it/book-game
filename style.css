@@ -654,3 +654,24 @@ button:disabled {
     min-height: 100%;
   }
 }
+
+.game-character {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.kongi-character {
+  width: min(72vw, 330px);
+}
+
+.worm-character {
+  width: min(76vw, 360px);
+}
+
+.game-character {
+  animation: idleBounce 1.8s ease-in-out infinite;
+}
+
+
