@@ -5,6 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>엉망진창 책장을 구해라!</title>
   <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* === 반응형 캐릭터 크기 보정 === */
+    .kongi-wrap,
+    .worm-wrap,
+    .ending-character-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+
+    .kongi-wrap img,
+    .worm-wrap img,
+    .ending-character-wrap img {
+      display: block;
+      width: auto !important;
+      height: auto !important;
+      max-width: 100% !important;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .kongi-wrap img {
+      max-height: clamp(160px, 28vh, 280px) !important;
+    }
+
+    .kongi-mini img {
+      max-height: clamp(110px, 20vh, 190px) !important;
+    }
+
+    .worm-wrap img {
+      max-height: clamp(150px, 26vh, 250px) !important;
+    }
+
+    .ending-character-wrap img {
+      max-height: clamp(120px, 20vh, 190px) !important;
+    }
+
+    @media (max-width: 430px) {
+      .kongi-wrap img {
+        max-height: 190px !important;
+      }
+
+      .kongi-mini img {
+        max-height: 135px !important;
+      }
+
+      .worm-wrap img {
+        max-height: 180px !important;
+      }
+
+      .ending-character-wrap img {
+        max-height: 140px !important;
+      }
+    }
+
+    @media (max-height: 700px) {
+      .kongi-wrap img {
+        max-height: 150px !important;
+      }
+
+      .kongi-mini img {
+        max-height: 105px !important;
+      }
+
+      .worm-wrap img {
+        max-height: 145px !important;
+      }
+
+      .ending-character-wrap img {
+        max-height: 110px !important;
+      }
+    }
+  </style>
+
 </head>
 <body>
 
@@ -27,14 +103,13 @@
       <div class="screen-inner">
 
         <div class="character-area">
-
-<div class="kongi-wrap">
-  <img
-    src="assets/kongi/kongi-1.png"
-    alt="책을 들고 있는 콩이"
-    class="kongi-pose-1"
-  />
-</div>
+          <div class="kongi-wrap">
+            <img
+              src="assets/kongi/kongi-1.png"
+              alt="책을 들고 있는 콩이"
+              class="kongi-pose-1"
+            />
+          </div>
         </div>
 
         <div class="dialogue-box">
@@ -53,106 +128,246 @@
       </div>
     </section>
 
-    <!-- SCREEN 03 : 책들의 10개 마을 -->
-    <section class="screen" id="screen-village">
-      <div class="screen-inner scroll-screen">
+   <!-- SCREEN 03 : 책들의 10개 마을 -->
+<section class="screen" id="screen-village">
+  <div class="village-screen">
 
-        <h2>🗺️ 책들의 10개 마을</h2>
+    <div class="village-header">
+      <h2>🗺️ 책들의 10개 마을</h2>
+      <p>궁금한 마을을 눌러서 콩이와 함께 둘러보자!</p>
 
-<div class="kongi-wrap">
-  <img
-    src="assets/kongi/kongi-2.png"
-    alt="설명하는 콩이"
-    class="kongi-pose-2"
-  />
+      <div class="village-progress">
+        방문한 마을 <strong id="village-count">0</strong> / 10
+      </div>
+    </div>
+
+    <!-- 마을 지도 -->
+    <div class="village-map" id="village-map">
+
+      <!-- 지도 위를 움직이는 미니 콩이 -->
+      <img
+        src="assets/kongi/kongi-2.png"
+        alt="책들의 마을을 탐험하는 콩이"
+        id="village-kongi"
+      />
+
+<!-- 지도 꾸미기 장식 -->
+<div class="map-decorations" aria-hidden="true">
+
+  <!-- 픽셀 나무 -->
+  <div class="pixel-tree tree-1"></div>
+  <div class="pixel-tree tree-2"></div>
+  <div class="pixel-tree tree-3"></div>
+  <div class="pixel-tree tree-4"></div>
+  <div class="pixel-tree tree-5"></div>
+  <div class="pixel-tree tree-6"></div>
+  <div class="pixel-tree tree-7"></div>
+  <div class="pixel-tree tree-8"></div>
+
+  <!-- 작은 책 -->
+  <div class="tiny-book book-decor-1"></div>
+  <div class="tiny-book book-decor-2"></div>
+  <div class="tiny-book book-decor-3"></div>
+  <div class="tiny-book book-decor-4"></div>
+
+  <!-- 도토리 -->
+  <div class="tiny-acorn acorn-1">🌰</div>
+  <div class="tiny-acorn acorn-2">🌰</div>
+  <div class="tiny-acorn acorn-3">🌰</div>
+
+  <!-- 표지판 -->
+  <div class="pixel-sign sign-1">
+    <span>책들의 마을</span>
+  </div>
+
+  <div class="pixel-sign sign-2">
+    <span>책길 →</span>
+  </div>
+
 </div>
 
-        <p>
-          책들은 내용에 따라
-          10개의 큰 동네로 나뉘어 살아!
-        </p>
 
-        <div class="category-list">
+      <!-- 000 -->
+      <button
+        class="village-spot village-000"
+        data-code="000"
+        data-title="총류"
+        data-desc="여러 가지 지식을 한곳에서 만날 수 있는 동네야!"
+      >
+        <span class="village-icon">💡</span>
+        <strong>000</strong>
+        <small>총류</small>
+      </button>
 
-          <div class="category-card">
-            <strong>000 총류</strong>
-            <span>여러 가지 지식</span>
-          </div>
+      <!-- 100 -->
+      <button
+        class="village-spot village-100"
+        data-code="100"
+        data-title="철학"
+        data-desc="생각과 마음, 우리가 어떻게 살아갈지 고민하는 책들이 사는 동네야!"
+      >
+        <span class="village-icon">💭</span>
+        <strong>100</strong>
+        <small>철학</small>
+      </button>
 
-          <div class="category-card">
-            <strong>100 철학</strong>
-            <span>생각과 마음</span>
-          </div>
+      <!-- 200 -->
+      <button
+        class="village-spot village-200"
+        data-code="200"
+        data-title="종교"
+        data-desc="종교와 믿음에 관한 책들이 모여 있는 동네야!"
+      >
+        <span class="village-icon">🕊️</span>
+        <strong>200</strong>
+        <small>종교</small>
+      </button>
 
-          <div class="category-card">
-            <strong>200 종교</strong>
-            <span>종교와 믿음</span>
-          </div>
+      <!-- 300 -->
+      <button
+        class="village-spot village-300"
+        data-code="300"
+        data-title="사회과학"
+        data-desc="사회와 사람들, 우리 생활에 관한 책들이 사는 동네야!"
+      >
+        <span class="village-icon">🏘️</span>
+        <strong>300</strong>
+        <small>사회과학</small>
+      </button>
 
-          <div class="category-card">
-            <strong>300 사회과학</strong>
-            <span>우리 사회와 사람들</span>
-          </div>
+      <!-- 400 -->
+      <button
+        class="village-spot village-400"
+        data-code="400"
+        data-title="자연과학"
+        data-desc="동물, 식물, 우주, 자연과 과학에 관한 책들이 사는 동네야!"
+      >
+        <span class="village-icon">🔬</span>
+        <strong>400</strong>
+        <small>자연과학</small>
+      </button>
 
-          <div class="category-card">
-            <strong>400 자연과학</strong>
-            <span>동물 · 식물 · 우주 · 과학</span>
-          </div>
+      <!-- 500 -->
+      <button
+        class="village-spot village-500"
+        data-code="500"
+        data-title="기술과학"
+        data-desc="기술, 건강, 생활에 관한 책들을 만날 수 있는 동네야!"
+      >
+        <span class="village-icon">🤖</span>
+        <strong>500</strong>
+        <small>기술과학</small>
+      </button>
 
-          <div class="category-card">
-            <strong>500 기술과학</strong>
-            <span>기술 · 건강 · 생활</span>
-          </div>
+      <!-- 600 -->
+      <button
+        class="village-spot village-600"
+        data-code="600"
+        data-title="예술"
+        data-desc="미술, 음악, 운동처럼 즐겁고 멋진 예술 책들이 사는 동네야!"
+      >
+        <span class="village-icon">🎨</span>
+        <strong>600</strong>
+        <small>예술</small>
+      </button>
 
-          <div class="category-card">
-            <strong>600 예술</strong>
-            <span>미술 · 음악 · 운동</span>
-          </div>
+      <!-- 700 -->
+      <button
+        class="village-spot village-700"
+        data-code="700"
+        data-title="언어"
+        data-desc="우리말과 여러 나라의 말에 관한 책들이 사는 동네야!"
+      >
+        <span class="village-icon">💬</span>
+        <strong>700</strong>
+        <small>언어</small>
+      </button>
 
-          <div class="category-card">
-            <strong>700 언어</strong>
-            <span>우리말과 여러 나라 말</span>
-          </div>
+      <!-- 800 -->
+      <button
+        class="village-spot village-800"
+        data-code="800"
+        data-title="문학"
+        data-desc="동화, 소설, 시처럼 재미있는 이야기가 가득한 동네야!"
+      >
+        <span class="village-icon">📖</span>
+        <strong>800</strong>
+        <small>문학</small>
+      </button>
 
-          <div class="category-card">
-            <strong>800 문학</strong>
-            <span>동화 · 소설 · 시</span>
-          </div>
+      <!-- 900 -->
+      <button
+        class="village-spot village-900"
+        data-code="900"
+        data-title="역사"
+        data-desc="역사, 지리와 세상 곳곳의 이야기를 만날 수 있는 동네야!"
+      >
+        <span class="village-icon">🌏</span>
+        <strong>900</strong>
+        <small>역사</small>
+      </button>
 
-          <div class="category-card">
-            <strong>900 역사</strong>
-            <span>역사 · 지리 · 여행</span>
-          </div>
+    </div>
 
-        </div>
+    <!-- 10곳 방문 후 활성화 -->
+    <div id="village-complete" class="village-complete hidden">
+      <p>
+        🎉 책들의 10개 마을을 모두 둘러봤어!
+      </p>
 
-        <div class="info-box">
-          이렇게 책을 10개의 큰 주제로 나누는 방법을
-          <strong>한국십진분류법(KDC)</strong>이라고 해!
-        </div>
-
-        <button class="primary-btn" data-next="screen-tutorial">
-          알겠어! 다음으로 ▶
-        </button>
-
+      <div class="kdc-box">
+        이렇게 책을 10개의 큰 주제로 나누는 방법을
+        <strong>한국십진분류법(KDC)</strong>이라고 해!
       </div>
-    </section>
+
+      <button class="primary-btn" data-next="screen-tutorial">
+        책의 집을 찾아보자! ▶
+      </button>
+    </div>
+
+  </div>
+
+  <!-- 마을 설명 팝업 -->
+  <div id="village-modal" class="village-modal hidden">
+    <div class="village-modal-card">
+
+      <div id="village-modal-icon" class="village-modal-icon">
+        🔬
+      </div>
+
+      <h3>
+        <span id="village-modal-code">400</span>
+        <span id="village-modal-title">자연과학</span>
+      </h3>
+
+      <p id="village-modal-desc">
+        동물, 식물, 우주, 과학에 관한 책들이 사는 동네야!
+      </p>
+
+      <button id="village-modal-close" class="primary-btn">
+        확인 ✓
+      </button>
+
+    </div>
+  </div>
+</section>
+
 
     <!-- SCREEN 04 : 튜토리얼 -->
     <section class="screen" id="screen-tutorial">
       <div class="screen-inner">
 
-<h2>🦖 길 잃은 책 발견!</h2>
+        <h2>🦖 길 잃은 책 발견!</h2>
 
-<div class="kongi-wrap kongi-mini">
-  <img
-    src="assets/kongi/kongi-2.png"
-    alt="설명하는 콩이"
-    class="kongi-pose-2"
-  />
-</div>
+        <div class="kongi-wrap kongi-mini">
+          <img
+            src="assets/kongi/kongi-2.png"
+            alt="설명하는 콩이"
+            class="kongi-pose-2"
+          />
+        </div>
 
-<div class="book-card">
+        <div class="book-card">
           <div class="book-cover-placeholder">
             공룡의 비밀
           </div>
@@ -192,11 +407,13 @@
           엉망진창이 되었습니다!
         </p>
 
-<img
-  src="assets/kongi/kongi-3.png"
-  alt="깜짝 놀란 콩이"
-  class="game-character kongi-character"
-/>
+        <div class="kongi-wrap">
+          <img
+            src="assets/kongi/kongi-3.png"
+            alt="깜짝 놀란 콩이"
+            class="kongi-pose-3"
+          />
+        </div>
 
         <p>
           누군가 책장을 엉망으로 만든 것 같아!
@@ -220,6 +437,14 @@
         <p>
           800 문학 책장에 어울리지 않는 책을 찾아보자.
         </p>
+
+        <div class="kongi-wrap kongi-mini">
+          <img
+            src="assets/kongi/kongi-4.png"
+            alt="책장을 조사하는 콩이"
+            class="kongi-pose-4"
+          />
+        </div>
 
         <div class="bookshelf-placeholder">
 
@@ -349,6 +574,14 @@
 
         <h2>🔍 우리가 찾은 단서</h2>
 
+        <div class="kongi-wrap kongi-mini">
+          <img
+            src="assets/kongi/kongi-4.png"
+            alt="단서를 조사하는 콩이"
+            class="kongi-pose-4"
+          />
+        </div>
+
         <div class="clue-card">
           👣 아주 작은 흔적
         </div>
@@ -376,11 +609,13 @@
 
         <h2>🐛 범인의 정체!</h2>
 
-<img
-  src="assets/worm/worm-2.png"
-  alt="시무룩한 아기 책벌레"
-  class="game-character worm-character"
-/>
+        <div class="worm-wrap worm-sad-wrap">
+          <img
+            src="assets/worm/worm-2.png"
+            alt="시무룩한 아기 책벌레"
+            class="worm-pose-2"
+          />
+        </div>
 
         <div class="dialogue-box">
           <strong>아기 책벌레</strong>
@@ -405,6 +640,14 @@
       <div class="screen-inner">
 
         <h2>💡 콩이의 도서관 TIP</h2>
+
+        <div class="kongi-wrap kongi-mini">
+          <img
+            src="assets/kongi/kongi-2.png"
+            alt="반납대 이용법을 설명하는 콩이"
+            class="kongi-pose-2"
+          />
+        </div>
 
         <div class="return-desk-placeholder">
           📚 반납대
@@ -437,6 +680,24 @@
           📚 책장 구조대<br />
           임무 완료!
         </h1>
+
+        <div class="ending-characters">
+          <div class="ending-character-wrap">
+            <img
+              src="assets/kongi/kongi-5.png"
+              alt="기뻐하는 콩이"
+              class="ending-kongi kongi-pose-5"
+            />
+          </div>
+
+          <div class="ending-character-wrap">
+            <img
+              src="assets/worm/worm-3.png"
+              alt="기뻐하는 아기 책벌레"
+              class="ending-worm worm-pose-3"
+            />
+          </div>
+        </div>
 
         <p>
           모든 책이 자기 집으로 돌아갔어요!

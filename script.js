@@ -652,3 +652,197 @@ extraStyle.textContent = `
 `;
 
 document.head.appendChild(extraStyle);
+
+// ========================================
+// 🗺️ 책들의 10개 마을
+// ========================================
+
+const villageSpots =
+  document.querySelectorAll(".village-spot");
+
+const villageKongi =
+  document.getElementById("village-kongi");
+
+const villageModal =
+  document.getElementById("village-modal");
+
+const villageModalIcon =
+  document.getElementById("village-modal-icon");
+
+const villageModalCode =
+  document.getElementById("village-modal-code");
+
+const villageModalTitle =
+  document.getElementById("village-modal-title");
+
+const villageModalDesc =
+  document.getElementById("village-modal-desc");
+
+const villageModalClose =
+  document.getElementById("village-modal-close");
+
+const villageCount =
+  document.getElementById("village-count");
+
+const villageComplete =
+  document.getElementById("village-complete");
+
+
+const villagePositions = {
+
+  "000": {
+    left: "26%",
+    top: "7%"
+  },
+
+  "100": {
+    left: "62%",
+    top: "16%"
+  },
+
+  "200": {
+    left: "28%",
+    top: "25%"
+  },
+
+  "300": {
+    left: "63%",
+    top: "34%"
+  },
+
+  "400": {
+    left: "25%",
+    top: "43%"
+  },
+
+  "500": {
+    left: "64%",
+    top: "52%"
+  },
+
+  "600": {
+    left: "28%",
+    top: "61%"
+  },
+
+  "700": {
+    left: "63%",
+    top: "70%"
+  },
+
+  "800": {
+    left: "26%",
+    top: "79%"
+  },
+
+  "900": {
+    left: "63%",
+    top: "88%"
+  }
+};
+
+
+const villageIcons = {
+  "000": "💡",
+  "100": "💭",
+  "200": "🕊️",
+  "300": "🏘️",
+  "400": "🔬",
+  "500": "🤖",
+  "600": "🎨",
+  "700": "💬",
+  "800": "📖",
+  "900": "🌏"
+};
+
+
+const visitedVillages = new Set();
+
+let pendingVillage = null;
+
+
+villageSpots.forEach((spot) => {
+
+  spot.addEventListener("click", () => {
+
+    const code = spot.dataset.code;
+
+    const position =
+      villagePositions[code];
+
+    pendingVillage = spot;
+
+
+    // 콩이 이동
+    villageKongi.style.left =
+      position.left;
+
+    villageKongi.style.top =
+      position.top;
+
+
+    // 이동 끝난 다음 팝업
+    setTimeout(() => {
+
+      villageModalIcon.textContent =
+        villageIcons[code];
+
+      villageModalCode.textContent =
+        code;
+
+      villageModalTitle.textContent =
+        spot.dataset.title;
+
+      villageModalDesc.textContent =
+        spot.dataset.desc;
+
+      villageModal.classList.remove("hidden");
+
+    }, 850);
+
+  });
+
+});
+
+
+villageModalClose.addEventListener(
+  "click",
+  () => {
+
+    villageModal.classList.add("hidden");
+
+    if (!pendingVillage) return;
+
+    const code =
+      pendingVillage.dataset.code;
+
+
+    // 처음 방문한 마을만 카운트
+    if (!visitedVillages.has(code)) {
+
+      visitedVillages.add(code);
+
+      pendingVillage.classList.add(
+        "visited"
+      );
+
+      villageCount.textContent =
+        visitedVillages.size;
+
+    }
+
+
+    // 10개 모두 방문
+    if (visitedVillages.size === 10) {
+
+      villageComplete.classList.remove(
+        "hidden"
+      );
+
+    }
+
+    pendingVillage = null;
+
+  }
+);
+

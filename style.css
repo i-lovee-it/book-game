@@ -774,3 +774,1174 @@ button:disabled {
   height: 100%;
   object-fit: contain;
 }
+
+/* ========================================
+   엔딩 화면 9:16 맞춤 최종 보정
+======================================== */
+
+#screen-ending .screen-inner {
+  justify-content: flex-start;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  gap: 8px;
+}
+
+#screen-ending h2 {
+  margin: 0 0 4px;
+}
+
+#screen-ending h1 {
+  margin: 0 0 4px;
+  line-height: 1.15;
+}
+
+/* 콩이 + 책벌레 가로 배치 */
+#screen-ending .ending-characters {
+  width: 100%;
+  height: 180px;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-end;
+
+  gap: 8px;
+  margin: 0 auto 4px;
+}
+
+#screen-ending .ending-character-wrap {
+  width: 42%;
+  height: 170px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#screen-ending .ending-character-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+
+#screen-ending > .screen-inner > p {
+  margin: 4px 0 8px;
+}
+
+/* 규칙 박스도 살짝 압축 */
+#screen-ending .rule-list {
+  margin: 4px auto 8px;
+  padding: 10px 14px;
+}
+
+#screen-ending .rule-list p {
+  margin: 6px 0;
+}
+
+/* 버튼 영역 */
+#screen-ending .ending-buttons {
+  width: 100%;
+  margin-top: 4px;
+  gap: 8px;
+}
+
+#screen-ending .ending-buttons button {
+  margin: 0;
+}
+
+
+/* ========================================
+   🗺️ 책들의 10개 마을 - RPG MAP
+======================================== */
+
+.village-screen {
+  width: 100%;
+  min-height: 100vh;
+  padding: 18px 14px 30px;
+  background:
+    linear-gradient(
+      #dff2ce 0%,
+      #cce8b8 100%
+    );
+}
+
+.village-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.village-header h2 {
+  margin-bottom: 6px;
+}
+
+.village-header p {
+  font-size: 0.9rem;
+}
+
+.village-progress {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 7px 14px;
+
+  background: #fff9e8;
+  border: 3px solid #8f6d42;
+  border-radius: 999px;
+
+  color: #513823;
+  font-weight: 900;
+}
+
+
+/* 지도 */
+.village-map {
+  position: relative;
+
+  width: 100%;
+  max-width: 500px;
+  height: 940px;
+
+  margin: 0 auto;
+
+  overflow: hidden;
+
+  border: 5px solid #6b4b2c;
+  border-radius: 22px;
+
+  background-color: #a9d790;
+
+  background-image:
+    radial-gradient(
+      circle at 20% 15%,
+      rgba(255,255,255,0.35) 0 3px,
+      transparent 4px
+    ),
+    radial-gradient(
+      circle at 80% 45%,
+      rgba(255,255,255,0.28) 0 3px,
+      transparent 4px
+    );
+
+  box-shadow:
+    inset 0 0 0 4px #e7d3a6;
+}
+
+
+/* S자 길 */
+.village-map::before {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: 35px;
+
+  width: 120px;
+  height: 860px;
+
+  transform: translateX(-50%);
+
+  border-left: 25px solid #e6c98f;
+  border-right: 25px solid #e6c98f;
+
+  border-radius: 45%;
+
+  opacity: 0.78;
+}
+
+
+/* 미니 콩이 */
+#village-kongi {
+  position: absolute;
+
+  left: 44%;
+  top: 3%;
+
+  width: 65px;
+  height: 65px;
+
+  object-fit: contain;
+  image-rendering: pixelated;
+
+  z-index: 20;
+
+  transition:
+    left 0.8s ease,
+    top 0.8s ease;
+
+  pointer-events: none;
+}
+
+
+/* 마을 버튼 */
+.village-spot {
+  position: absolute;
+
+  width: 112px;
+  min-height: 78px;
+
+  padding: 7px 5px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: #fff8df;
+
+  border: 4px solid #775331;
+  border-radius: 14px;
+
+  color: #49321f;
+
+  box-shadow:
+    0 5px 0 #5f4228;
+
+  z-index: 10;
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.village-spot:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.village-icon {
+  font-size: 1.55rem;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.village-spot strong {
+  font-size: 1rem;
+}
+
+.village-spot small {
+  font-size: 0.73rem;
+  font-weight: 800;
+}
+
+
+/* 방문한 마을 */
+.village-spot.visited {
+  background: #e8f6cc;
+  border-color: #5f853d;
+}
+
+.village-spot.visited::after {
+  content: "✓";
+
+  position: absolute;
+
+  right: -7px;
+  top: -9px;
+
+  width: 26px;
+  height: 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #57883e;
+  color: white;
+
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+
+/* ========================================
+   마을 위치
+======================================== */
+
+.village-000 {
+  left: 8%;
+  top: 4%;
+}
+
+.village-100 {
+  right: 7%;
+  top: 13%;
+}
+
+.village-200 {
+  left: 10%;
+  top: 22%;
+}
+
+.village-300 {
+  right: 8%;
+  top: 31%;
+}
+
+.village-400 {
+  left: 7%;
+  top: 40%;
+}
+
+.village-500 {
+  right: 9%;
+  top: 49%;
+}
+
+.village-600 {
+  left: 10%;
+  top: 58%;
+}
+
+.village-700 {
+  right: 7%;
+  top: 67%;
+}
+
+.village-800 {
+  left: 8%;
+  top: 76%;
+}
+
+.village-900 {
+  right: 9%;
+  top: 85%;
+}
+
+
+/* ========================================
+   팝업
+======================================== */
+
+.village-modal {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(42, 29, 20, 0.72);
+
+  z-index: 100;
+}
+
+.village-modal-card {
+  width: min(92%, 390px);
+
+  padding: 24px 20px;
+
+  text-align: center;
+
+  background: #fff8e6;
+
+  border: 5px solid #67462b;
+  border-radius: 22px;
+
+  box-shadow:
+    inset 0 0 0 3px #e1bd79;
+}
+
+.village-modal-icon {
+  font-size: 3.2rem;
+  margin-bottom: 8px;
+}
+
+.village-modal-card h3 {
+  font-size: 1.5rem;
+  color: #49311f;
+  margin-bottom: 12px;
+}
+
+.village-modal-card p {
+  margin-bottom: 18px;
+}
+
+
+/* ========================================
+   10마을 완료
+======================================== */
+
+.village-complete {
+  width: 100%;
+  max-width: 500px;
+
+  margin: 18px auto 0;
+
+  text-align: center;
+}
+
+.village-complete > p {
+  margin-bottom: 10px;
+
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.kdc-box {
+  margin-bottom: 14px;
+  padding: 15px;
+
+  background: #fff7d9;
+
+  border: 3px dashed #6c8d49;
+  border-radius: 16px;
+
+  line-height: 1.6;
+}
+
+
+/* 작은 휴대폰 */
+@media (max-width: 380px) {
+
+  .village-map {
+    height: 860px;
+  }
+
+  .village-spot {
+    width: 102px;
+    min-height: 72px;
+  }
+
+  #village-kongi {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+/* ========================================
+   🌳 책들의 마을 장식
+======================================== */
+
+.map-decorations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+
+/* ========================================
+   픽셀 나무
+======================================== */
+
+.pixel-tree {
+  position: absolute;
+
+  width: 34px;
+  height: 48px;
+}
+
+/* 나뭇잎 */
+.pixel-tree::before {
+  content: "";
+
+  position: absolute;
+
+  left: 3px;
+  top: 0;
+
+  width: 28px;
+  height: 29px;
+
+  background: #548a45;
+
+  box-shadow:
+    -7px 7px 0 #679d50,
+    7px 7px 0 #3f7439,
+    0 14px 0 #4b823f;
+
+  border: 3px solid #315b2d;
+}
+
+/* 나무 줄기 */
+.pixel-tree::after {
+  content: "";
+
+  position: absolute;
+
+  left: 13px;
+  bottom: 0;
+
+  width: 10px;
+  height: 19px;
+
+  background: #865832;
+  border: 3px solid #5d3b25;
+}
+
+
+/* 나무 위치 */
+
+.tree-1 {
+  left: 3%;
+  top: 13%;
+  transform: scale(0.78);
+}
+
+.tree-2 {
+  right: 2%;
+  top: 23%;
+  transform: scale(0.9);
+}
+
+.tree-3 {
+  left: 3%;
+  top: 34%;
+  transform: scale(0.68);
+}
+
+.tree-4 {
+  right: 3%;
+  top: 44%;
+  transform: scale(0.75);
+}
+
+.tree-5 {
+  left: 2%;
+  top: 54%;
+  transform: scale(0.88);
+}
+
+.tree-6 {
+  right: 3%;
+  top: 64%;
+  transform: scale(0.65);
+}
+
+.tree-7 {
+  left: 3%;
+  top: 73%;
+  transform: scale(0.78);
+}
+
+.tree-8 {
+  right: 2%;
+  top: 82%;
+  transform: scale(0.84);
+}
+
+
+/* ========================================
+   작은 픽셀 책
+======================================== */
+
+.tiny-book {
+  position: absolute;
+
+  width: 22px;
+  height: 16px;
+
+  background: #c65450;
+  border: 3px solid #744039;
+
+  transform: rotate(-7deg);
+}
+
+.tiny-book::before {
+  content: "";
+
+  position: absolute;
+
+  left: 4px;
+  top: 3px;
+
+  width: 12px;
+  height: 3px;
+
+  background: #f6e4a7;
+}
+
+.book-decor-1 {
+  left: 42%;
+  top: 21%;
+}
+
+.book-decor-2 {
+  right: 43%;
+  top: 38%;
+
+  background: #527cba;
+  transform: rotate(10deg);
+}
+
+.book-decor-3 {
+  left: 45%;
+  top: 64%;
+
+  background: #9362ad;
+  transform: rotate(-12deg);
+}
+
+.book-decor-4 {
+  right: 42%;
+  top: 80%;
+
+  background: #e3a748;
+  transform: rotate(7deg);
+}
+
+
+/* ========================================
+   도토리 장식
+======================================== */
+
+.tiny-acorn {
+  position: absolute;
+  font-size: 18px;
+  filter: saturate(0.9);
+}
+
+.acorn-1 {
+  right: 15%;
+  top: 6%;
+  transform: rotate(15deg);
+}
+
+.acorn-2 {
+  left: 15%;
+  top: 48%;
+  transform: rotate(-18deg);
+}
+
+.acorn-3 {
+  right: 13%;
+  top: 72%;
+  transform: rotate(12deg);
+}
+
+
+/* ========================================
+   픽셀 표지판
+======================================== */
+
+.pixel-sign {
+  position: absolute;
+
+  padding: 5px 7px;
+
+  background: #a56d3e;
+
+  border: 3px solid #644028;
+
+  color: #fff2ce;
+
+  font-size: 0.68rem;
+  font-weight: 900;
+
+  text-align: center;
+
+  box-shadow:
+    3px 3px 0 #563621;
+}
+
+/* 표지판 기둥 */
+.pixel-sign::after {
+  content: "";
+
+  position: absolute;
+
+  width: 7px;
+  height: 22px;
+
+  left: 50%;
+  top: 100%;
+
+  transform: translateX(-50%);
+
+  background: #875631;
+  border-left: 2px solid #58371f;
+  border-right: 2px solid #58371f;
+}
+
+.sign-1 {
+  left: 41%;
+  top: 2%;
+}
+
+.sign-2 {
+  left: 39%;
+  top: 91%;
+}
+
+
+/* ========================================
+   길 조금 더 게임스럽게
+======================================== */
+
+.village-map::before {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: 32px;
+
+  width: 105px;
+  height: 875px;
+
+  transform: translateX(-50%);
+
+  background: #dfc18b;
+
+  border: 6px dashed rgba(151, 111, 62, 0.35);
+  border-top: none;
+  border-bottom: none;
+
+  border-radius: 45% 55% 45% 55%;
+
+  opacity: 0.92;
+
+  z-index: 1;
+}
+
+
+/* 길 위 작은 돌 */
+.village-map::after {
+  content: "▪  ▪     ▪   ▪      ▪  ▪     ▪     ▪  ▪";
+
+  position: absolute;
+
+  left: 43%;
+  top: 9%;
+
+  width: 70px;
+  height: 78%;
+
+  color: rgba(117, 91, 58, 0.32);
+
+  font-size: 15px;
+  line-height: 7.7;
+
+  white-space: normal;
+
+  transform: rotate(2deg);
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+
+/* 마을 버튼과 콩이는 장식보다 위 */
+.village-spot {
+  z-index: 10;
+}
+
+#village-kongi {
+  z-index: 20;
+}
+
+
+/* ========================================
+   작은 화면에서 장식 살짝 축소
+======================================== */
+
+@media (max-width: 380px) {
+
+  .pixel-tree {
+    transform-origin: center;
+  }
+
+  .tree-1,
+  .tree-4,
+  .tree-7 {
+    scale: 0.88;
+  }
+
+  .tiny-book {
+    scale: 0.85;
+  }
+
+  .pixel-sign {
+    font-size: 0.6rem;
+  }
+}
+
+/* ========================================
+   🗺️ 책들의 마을 스크롤 - 진짜 최종
+======================================== */
+
+#screen-village.active {
+  display: block;
+
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* 지도 내용은 화면보다 길어져도 됨 */
+#screen-village .village-screen {
+  width: 100%;
+  height: auto !important;
+  min-height: max-content !important;
+
+  overflow: visible !important;
+
+  padding-bottom: 50px;
+}
+
+/* 지도 자체 높이는 유지 */
+#screen-village .village-map {
+  height: 940px !important;
+  min-height: 940px !important;
+
+  overflow: hidden;
+}
+
+/* PC에서 게임 프레임 높이에 맞춤 */
+@media (min-width: 700px) {
+  #screen-village.active {
+    height: calc(100vh - 48px);
+    max-height: 960px;
+  }
+}
+
+
+/* ========================================
+   🗺️ 책들의 10개 마을 - 디자인 최종 다듬기
+======================================== */
+
+
+/* ----------------------------------------
+   1. 콩이 시작 위치
+---------------------------------------- */
+
+/* 표지판 아래에서 시작하도록 */
+#village-kongi {
+  left: 45%;
+  top: 7%;
+
+  width: 62px;
+  height: 62px;
+
+  z-index: 20;
+}
+
+
+/* 첫 번째 표지판은 조금 위로 */
+.sign-1 {
+  left: 39%;
+  top: 1.2%;
+
+  z-index: 3;
+}
+
+
+/* ----------------------------------------
+   2. 길을 조금 더 자연스럽게
+---------------------------------------- */
+
+.village-map::before {
+  content: "";
+
+  position: absolute;
+
+  left: 50%;
+  top: 35px;
+
+  width: 112px;
+  height: 875px;
+
+  transform: translateX(-50%);
+
+  /*
+    여러 개의 원을 겹쳐서
+    단순 직선보다 자연스러운 흙길 느낌
+  */
+  background:
+    radial-gradient(
+      ellipse at 35% 10%,
+      #dfc38b 0 54px,
+      transparent 56px
+    ),
+    radial-gradient(
+      ellipse at 65% 28%,
+      #dfc38b 0 58px,
+      transparent 60px
+    ),
+    radial-gradient(
+      ellipse at 38% 47%,
+      #dfc38b 0 60px,
+      transparent 62px
+    ),
+    radial-gradient(
+      ellipse at 64% 66%,
+      #dfc38b 0 59px,
+      transparent 61px
+    ),
+    radial-gradient(
+      ellipse at 40% 84%,
+      #dfc38b 0 60px,
+      transparent 62px
+    ),
+    linear-gradient(
+      90deg,
+      transparent 10%,
+      #dfc38b 10% 90%,
+      transparent 90%
+    );
+
+  border: none;
+
+  opacity: 1;
+
+  z-index: 1;
+}
+
+
+/* 길에 찍힌 작은 돌/점은 조금 은은하게 */
+.village-map::after {
+  content:
+    "·   ·      ·\A"
+    "    ·   ·\A"
+    "·        ·\A"
+    "   ·   ·\A"
+    "      ·\A"
+    "·   ·      ·\A"
+    "    ·\A"
+    " ·      ·";
+
+  white-space: pre;
+
+  position: absolute;
+
+  left: 44%;
+  top: 10%;
+
+  color: rgba(113, 82, 48, 0.28);
+
+  font-size: 18px;
+  line-height: 6.2;
+
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+
+/* ----------------------------------------
+   3. 픽셀 나무 새 디자인
+---------------------------------------- */
+
+.pixel-tree {
+  position: absolute;
+
+  width: 42px;
+  height: 52px;
+
+  transform-origin: bottom center;
+}
+
+
+/* 둥글둥글한 나뭇잎 */
+.pixel-tree::before {
+  content: "";
+
+  position: absolute;
+
+  left: 7px;
+  top: 2px;
+
+  width: 28px;
+  height: 27px;
+
+  background: #5d984b;
+
+  border: 3px solid #396b38;
+
+  border-radius: 5px;
+
+  box-shadow:
+    -8px 8px 0 #6daa55,
+     8px 8px 0 #4f8a44,
+     0 14px 0 #5c994c,
+    -5px 14px 0 #5c994c,
+     5px 14px 0 #4f8a44;
+}
+
+
+/* 줄기 */
+.pixel-tree::after {
+  content: "";
+
+  position: absolute;
+
+  left: 17px;
+  top: 31px;
+
+  width: 9px;
+  height: 18px;
+
+  background: #8e5b32;
+
+  border: 3px solid #5e3d26;
+
+  box-shadow:
+    4px 0 0 rgba(255,255,255,0.12);
+}
+
+
+/* ----------------------------------------
+   나무 크기/위치 조금씩 다르게
+---------------------------------------- */
+
+.tree-1 {
+  left: 2%;
+  top: 13%;
+  transform: scale(.72);
+}
+
+.tree-2 {
+  right: 2%;
+  top: 23%;
+  transform: scale(.85);
+}
+
+.tree-3 {
+  left: 2%;
+  top: 34%;
+  transform: scale(.68);
+}
+
+.tree-4 {
+  right: 2%;
+  top: 44%;
+  transform: scale(.78);
+}
+
+.tree-5 {
+  left: 1%;
+  top: 55%;
+  transform: scale(.88);
+}
+
+.tree-6 {
+  right: 2%;
+  top: 64%;
+  transform: scale(.67);
+}
+
+.tree-7 {
+  left: 2%;
+  top: 74%;
+  transform: scale(.76);
+}
+
+.tree-8 {
+  right: 2%;
+  top: 83%;
+  transform: scale(.82);
+}
+
+
+/* ----------------------------------------
+   4. 떨어진 책도 살짝 픽셀 느낌 강화
+---------------------------------------- */
+
+.tiny-book {
+  border-radius: 1px;
+
+  box-shadow:
+    2px 2px 0 rgba(75, 49, 32, 0.35);
+}
+
+.tiny-book::after {
+  content: "";
+
+  position: absolute;
+
+  right: 2px;
+  top: 2px;
+
+  width: 2px;
+  height: 10px;
+
+  background: rgba(255,255,255,.35);
+}
+
+
+/* ----------------------------------------
+   5. 표지판도 조금 더 게임스럽게
+---------------------------------------- */
+
+.pixel-sign {
+  background: #a86e3e;
+
+  border: 3px solid #624027;
+
+  border-radius: 2px;
+
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.18),
+    3px 3px 0 #563721;
+}
+
+.pixel-sign::before {
+  content: "";
+
+  position: absolute;
+
+  left: 4px;
+  right: 4px;
+  top: 3px;
+
+  height: 2px;
+
+  background: rgba(255,255,255,.15);
+}
+
+
+/* ----------------------------------------
+   6. 마을 카드 살짝 통통하게
+---------------------------------------- */
+
+.village-spot {
+  border-radius: 14px;
+
+  box-shadow:
+    0 6px 0 #66472c,
+    inset 0 2px 0 rgba(255,255,255,.55);
+
+  transition:
+    transform .15s ease,
+    background .15s ease,
+    box-shadow .15s ease;
+}
+
+.village-spot:active {
+  transform: translateY(5px);
+
+  box-shadow:
+    0 1px 0 #66472c;
+}
+
+
+/* 방문 완료한 마을 */
+.village-spot.visited {
+  background: #e6f4c8;
+
+  box-shadow:
+    0 6px 0 #4f7037,
+    inset 0 2px 0 rgba(255,255,255,.55);
+}
+
+
+/* 400 자연과학 뒤에 숨은 도토리 위치 수정 */
+.acorn-2 {
+  left: 46%;
+  top: 48%;
+}
+
