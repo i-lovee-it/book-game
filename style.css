@@ -1945,3 +1945,31 @@ button:disabled {
   top: 48%;
 }
 
+/* ========================================
+   마을 팝업 - 현재 화면을 따라오도록 수정
+======================================== */
+
+#village-modal {
+  position: fixed !important;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(42, 29, 20, 0.72);
+
+  z-index: 9999;
+}
+
+#village-modal.hidden {
+  display: none !important;
+}
+
