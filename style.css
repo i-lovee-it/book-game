@@ -674,4 +674,103 @@ button:disabled {
   animation: idleBounce 1.8s ease-in-out infinite;
 }
 
+/* ========================================
+   🐿️ 콩이 캐릭터 최종 크기 통일
+   ======================================== */
 
+/* 모든 콩이가 들어가는 공통 영역 */
+.kongi-wrap {
+  width: min(58vw, 270px);
+  height: 270px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 8px auto 14px;
+  overflow: visible;
+}
+
+/* 모든 콩이 이미지 공통 */
+.kongi-wrap img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+
+  margin: 0;
+
+  image-rendering: pixelated;
+
+  animation: kongiIdle 1.8s ease-in-out infinite;
+}
+
+/* 포즈마다 원본 이미지 여백이 달라서
+   눈으로 보이는 크기만 살짝 보정 */
+
+.kongi-pose-1 {
+  transform: scale(1);
+}
+
+.kongi-pose-2 {
+  transform: scale(1);
+}
+
+.kongi-pose-3 {
+  transform: scale(1.08);
+}
+
+.kongi-pose-4 {
+  transform: scale(1.04);
+}
+
+.kongi-pose-5 {
+  transform: scale(1.03);
+}
+
+
+/* 콩이 통통 움직임 */
+@keyframes kongiIdle {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -7px;
+  }
+}
+
+
+/* 작은 휴대폰 */
+@media (max-width: 380px) {
+  .kongi-wrap {
+    width: min(60vw, 235px);
+    height: 235px;
+  }
+}
+
+
+/* PC / 태블릿 */
+@media (min-width: 700px) {
+  .kongi-wrap {
+    width: 270px;
+    height: 270px;
+  }
+}
+
+/* 튜토리얼 / 미션용 작은 콩이 */
+.kongi-wrap.kongi-mini {
+  width: 125px;
+  height: 125px;
+  margin: 0 auto 4px;
+}
+
+.kongi-wrap.kongi-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
